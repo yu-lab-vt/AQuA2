@@ -27,6 +27,8 @@ if ~ismember(parameterColumn,cfg.Properties.VariableNames)
         parameterColumn = legacyName;
     elseif presetNum == 1 && ismember('Value',cfg.Properties.VariableNames)
         parameterColumn = 'Value';
+    elseif presetNum == 1 && ismember('Default',cfg.Properties.VariableNames)
+        parameterColumn = 'Default';
     else
         error('util:parseParam_for_batch:MissingPreset', ...
             'Cannot find preset column "%s" in %s.',presetName,cfgFile);

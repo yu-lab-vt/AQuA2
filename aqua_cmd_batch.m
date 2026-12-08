@@ -8,7 +8,7 @@ function aqua_cmd_batch(batchConfigFile,parameterConfigFile)
 % Set pIn to a folder to recursively process every supported input file with
 % Preset1. Leave pIn empty to use cfg/batch.csv instead.
 % parameters_for_batch.csv defines reusable Preset1, Preset2, ... columns.
-% A CSV saved from the GUI (Value column) can be used as preset 1.
+% A GUI-compatible CSV (Value or Default column) can be used as preset 1.
 % In batch.csv, inputPath is required; outputPath is optional. Empty outputPath
 % writes results to an input-name subfolder alongside its input file.
 
