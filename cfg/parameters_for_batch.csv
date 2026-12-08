@@ -27,8 +27,8 @@ Whether detect global signals,detectGlo,glo,0,0,0,0
 Minimum duration of global signal,gloDur,glo,20,20,20,20
 ,,,,,,
 Ignore decay tau calculation,ignoreTau,post,1,1,1,1
-Propagation metric in different directions (propagation map is already obtained),propMetric,post,1,1,1,1
-Network features,networkFeatures,post,1,1,1,1
+Propagation metric in different directions (propagation map is already obtained),propMetric,post,0,0,0,0
+Network features,networkFeatures,post,0,0,0,0
 ,,,,,,
 Propagation smoothness,gtwSmo,latent,0.2,0.2,0.2,0.2
 Baseline segment length,cut,latent,200,200,200,800
