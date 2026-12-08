@@ -105,6 +105,14 @@ For 3D imaging data, we recommend to use MATLAB 2022b.
 3. Run `aqua_cmd_batch`. An empty `outputPath` saves results beside the input file.
    To use differently named CSV files, call `aqua_cmd_batch(batchCsvPath, parameterCsvPath)`; pass `[]` for either path to retain its default.
 
+Absolute `outputPath` values are used as supplied. Relative paths are resolved
+against the batch CSV's directory unless the directory already exists relative
+to the current working directory.
+
+The GUI currently caps `movAvgWin` at 100 and `cut` at 10000 during
+preprocessing; batch processing uses the supplied values. For comparable
+results, keep these parameters within those limits in both paths.
+
 `CFU_cmd_batch.m` uses the CFU settings saved with each batch result when they are present. The preset's overlap threshold, minimum event count, and merge curve correlation apply to both channels.
 
 ## Fiji plugin
