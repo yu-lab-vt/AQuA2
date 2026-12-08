@@ -109,9 +109,11 @@ Absolute `outputPath` values are used as supplied. Relative paths are resolved
 against the batch CSV's directory unless the directory already exists relative
 to the current working directory.
 
-The GUI currently caps `movAvgWin` at 100 and `cut` at 10000 during
-preprocessing; batch processing uses the supplied values. For comparable
-results, keep these parameters within those limits in both paths.
+GUI and batch processing preserve the supplied `movAvgWin` and `cut` settings.
+For a movie shorter than `cut`, baseline calculations use the movie length
+without changing the saved setting. The bias lookup table supports windows up
+to 1000 frames and segment lengths up to 10000 frames; unsupported lookups
+report an error rather than silently changing the settings.
 
 `CFU_cmd_batch.m` uses the CFU settings saved with each batch result when they are present. The preset's overlap threshold, minimum event count, and merge curve correlation apply to both channels.
 

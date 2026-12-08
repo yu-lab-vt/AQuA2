@@ -13,10 +13,10 @@ function [dF,opts] = baselineRemoveAndNoiseEstimation(datOrg,opts,evtSpatialMask
     end
     
     %% linear estimation of F0
-    opts.cut = min(opts.cut,T);
+    cut = min(opts.cut,T);
     % remove baseline
     tic;
-    [F0] = pre.baselineLinearEstimate(datSmo,opts.cut,opts.movAvgWin);
+    [F0] = pre.baselineLinearEstimate(datSmo,cut,opts.movAvgWin);
     toc;
     F0Pro = mean(F0,4);
     
@@ -29,7 +29,7 @@ function [dF,opts] = baselineRemoveAndNoiseEstimation(datOrg,opts,evtSpatialMask
     toc;
     
     % correct bias during noise estimation. Bias does not impact noise
-    F0 = F0 - pre.obtainBias(opts.movAvgWin,opts.cut) * repmat(stdMapGau,1,1,1,T);
+    F0 = F0 - pre.obtainBias(opts.movAvgWin,cut) * repmat(stdMapGau,1,1,1,T);
     dF = datSmo-F0;
 
     % normalization - zscoreMap

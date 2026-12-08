@@ -777,6 +777,7 @@ end
 function dff = calculateDFF(curve, window, cut)
     datMA = movmean(curve, window);
     timePoints = numel(datMA);
+    cut = min(cut,timePoints);
     step = max(1, round(0.5 * cut));
     segments = max(1, ceil(timePoints / step) - 1);
     baseline = zeros(size(curve));

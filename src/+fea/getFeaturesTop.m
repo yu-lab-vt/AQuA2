@@ -21,6 +21,7 @@ function [ftsLst,dffMat,dMat,dffAlignedMat] = getFeaturesTop(dat,evtLst,opts,ff)
     datx = reshape(datx,[],T);
     datx = img.imputeMov(datx);    
     Tww = opts.movAvgWin;
+    cut = min(opts.cut,T);
     
     if exist('ff','var')&&~isempty(ff)
         waitbar(0.1, ff);
@@ -58,8 +59,8 @@ function [ftsLst,dffMat,dMat,dffAlignedMat] = getFeaturesTop(dat,evtLst,opts,ff)
         sigma1 = pre.avgDatNoiseEst(charx1,ihw,opts);
         
         % correct baseline method
-        charxBg1 = getBaseline(charx1,Tww,opts.cut);
-        charxBg1 = charxBg1 - pre.obtainBias(Tww,opts.cut)*sigma1;
+        charxBg1 = getBaseline(charx1,Tww,cut);
+        charxBg1 = charxBg1 - pre.obtainBias(Tww,cut)*sigma1;
         df1 = charx1 - charxBg1;
         dff1 = (df1)./(charxBg1+1e-4);
         % may be modified later
