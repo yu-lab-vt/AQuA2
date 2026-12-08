@@ -8,6 +8,7 @@ function aqua_cmd_batch(batchConfigFile,parameterConfigFile)
 % Set pIn to a folder to recursively process every supported input file with
 % Preset1. Leave pIn empty to use cfg/batch.csv instead.
 % parameters_for_batch.csv defines reusable Preset1, Preset2, ... columns.
+% A CSV saved from the GUI (Value column) can be used as preset 1.
 % In batch.csv, inputPath is required; outputPath is optional. Empty outputPath
 % writes results to an input-name subfolder alongside its input file.
 
@@ -24,8 +25,6 @@ if nargin < 2 || isempty(parameterConfigFile)
     parameterConfigFile = fullfile('cfg','parameters_for_batch.csv');
 end
 
-batchSet.propMetric = true;    % whether extract propagation-related features
-batchSet.networkFeatures = true; % whether extract network features
 batchSet.outputMovie = false;    % whether to output movie with detection overlay
 batchSet.outputFeatureTable = true; % whether to output feature table
 batchSet.outputRisingMap = false; % whether to output one rising-map image per event
@@ -55,11 +54,16 @@ for xxx = 1:nJobs
     %% load setting (you can also manually modify setting here)
     opts = util.parseParam_for_batch(batchJobs.preset(xxx),[],batchSet.parameterConfigFile);
     opts.singleChannel = true;      % batch only leverages single channel for simplicity
-    opts.whetherExtend = true;
-
-%     opts.detectGlo = true;
-    opts.propMetric = batchSet.propMetric;
-    opts.networkFeatures = batchSet.networkFeatures;
+    % Preserve the previous batch defaults for older CSVs without these rows.
+    if ~isfield(opts,'whetherExtend')
+        opts.whetherExtend = true;
+    end
+    if ~isfield(opts,'propMetric')
+        opts.propMetric = true;
+    end
+    if ~isfield(opts,'networkFeatures')
+        opts.networkFeatures = true;
+    end
 
     %% load data
     [datOrg1,datOrg2,opts] = burst.prep1(inputFolder,f1,inputFolder,[],[],opts);
@@ -88,6 +92,14 @@ for xxx = 1:nJobs
         [datOrg1] = pre.bleach_correct2(datOrg1,opts);
         if(~opts.singleChannel)
             [datOrg2] = pre.bleach_correct2(datOrg2,opts);
+        end
+    end
+    if isfield(opts,'medSmo')
+        [datOrg1,opts.minValueDat1,opts.maxValueDat1] = ...
+            pre.medianFilterMovie(datOrg1,opts.medSmo,opts.minValueDat1,opts.maxValueDat1);
+        if ~opts.singleChannel
+            [datOrg2,opts.minValueDat2,opts.maxValueDat2] = ...
+                pre.medianFilterMovie(datOrg2,opts.medSmo,opts.minValueDat2,opts.maxValueDat2);
         end
     end
     opts.sz = size(datOrg1); sz = opts.sz;

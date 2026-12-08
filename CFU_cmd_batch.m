@@ -2,6 +2,7 @@
 % 
 % Read Me:
 % Please set path & cfuOpts in the following lines first.
+% Detection settings saved by aqua_cmd_batch override the matching defaults below.
 
 close all;
 clc;
@@ -30,6 +31,7 @@ if exist("pOut", "var")
     mkdir(pOut);
 end
 files = dir(fullfile(pIn, '**', '*AQuA2.mat'));
+defaultCfuOpts = cfuOpts;
 
 for xxx = 1:numel(files)
     fprintf("processing file %d/%d\n", xxx, numel(files));
@@ -43,6 +45,7 @@ for xxx = 1:numel(files)
     datPro = util.normalize01(mean(single(res.datOrg1), 4));
 
     %% cfuDetect
+    cfuOpts = applyDetectionPreset(defaultCfuOpts,res.opts);
     [cfuInfo1, cfuInfo2] = cfu.CFUdetectScript(res,cfuOpts);
 
     %% calculate dependency
@@ -71,5 +74,20 @@ for xxx = 1:numel(files)
         cfures.cfuRelation = cfuRelation;
         cfures.cfuGroupInfo = cfuGroupInfo;
         save(fullfile(savepath,[f1(1:end-4),'_res_cfu.mat']),'cfuInfo1','cfuInfo2','cfuRelation','cfuGroupInfo','cfuOpts','datPro');
+    end
+end
+
+function cfuOpts = applyDetectionPreset(cfuOpts,opts)
+    if isfield(opts,'overlapThr') && isfinite(opts.overlapThr)
+        cfuOpts.cfuDetect.overlapThr1 = opts.overlapThr;
+        cfuOpts.cfuDetect.overlapThr2 = opts.overlapThr;
+    end
+    if isfield(opts,'minNumEvt') && isfinite(opts.minNumEvt)
+        cfuOpts.cfuDetect.minNumEvt1 = opts.minNumEvt;
+        cfuOpts.cfuDetect.minNumEvt2 = opts.minNumEvt;
+    end
+    if isfield(opts,'minimumCurveCorrelation') && isfinite(opts.minimumCurveCorrelation)
+        cfuOpts.cfuDetect.minimumCurveCorrelation = opts.minimumCurveCorrelation;
+        cfuOpts.cfuDetect.minimumCurveCorrelation2 = opts.minimumCurveCorrelation;
     end
 end

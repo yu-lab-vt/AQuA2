@@ -98,12 +98,14 @@ For 3D imaging data, we recommend to use MATLAB 2022b.
 
 ## MATLAB Without GUI
 ### Use aqua_cmd_batch.m file
-1. Set presets in `cfg/parameters_for_batch.csv` (`Preset1`, `Preset2`, ...).
+1. Set presets in `cfg/parameters_for_batch.csv` (`Preset1`, `Preset2`, ...). To use a CSV saved from the GUI, pass it as the parameter CSV and select preset 1.
 2. Choose one input mode in `aqua_cmd_batch.m`:
    - Set `pIn` to a folder to recursively process `.tif`, `.tiff`, `.avi` (2D+t), and `.mat` inputs with `Preset1`.
    - Leave `pIn` empty and add one row per input to `cfg/batch.csv` (`inputPath`, optional `outputPath`, `preset`, optional `cellMaskPath`, and optional `landmarkMaskPath`).
 3. Run `aqua_cmd_batch`. An empty `outputPath` saves results beside the input file.
    To use differently named CSV files, call `aqua_cmd_batch(batchCsvPath, parameterCsvPath)`; pass `[]` for either path to retain its default.
+
+`CFU_cmd_batch.m` uses the CFU settings saved with each batch result when they are present. The preset's overlap threshold, minimum event count, and merge curve correlation apply to both channels.
 
 ## Fiji plugin
 - Fiji plugin version of AQuA can be found **[here](https://github.com/yu-lab-vt/AQuA2-Fiji)**.

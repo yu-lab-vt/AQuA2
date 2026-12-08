@@ -27,8 +27,8 @@ Whether detect global signals,detectGlo,glo,0,0,0,0
 Minimum duration of global signal,gloDur,glo,20,20,20,20
 ,,,,,,
 Ignore decay tau calculation,ignoreTau,post,1,1,1,1
-Propagation metric in different directions (propagation map is already obtained),propMetric,post,0,0,0,0
-Network features,networkFeatures,post,0,0,0,0
+Propagation metric in different directions (propagation map is already obtained),propMetric,post,1,1,1,1
+Network features,networkFeatures,post,1,1,1,1
 ,,,,,,
 Propagation smoothness,gtwSmo,latent,0.2,0.2,0.2,0.2
 Baseline segment length,cut,latent,200,200,200,800
@@ -46,3 +46,7 @@ Spatial resolution,spatialRes,from data,0.5,0.5,0.5,0.5
 X cooridante for north vector,northx,from data,0,0,0,0
 Y cooridante for north vector,northy,from data,1,1,1,1
 Remove pixels on image boundary,regMaskGap,from data,5,5,5,5
+,,,,,,
+CFU overlap threshold,overlapThr,cfu,0.5,0.5,0.5,0.5
+CFU minimum number of events,minNumEvt,cfu,3,3,3,3
+CFU merge curve correlation,minimumCurveCorrelation,cfu,0.925,0.925,0.925,0.925

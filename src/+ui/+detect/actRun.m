@@ -32,7 +32,9 @@ opts.minSize = str2double(fh.minSize.Value);
 opts.maxSize = str2double(fh.maxSize.Value);
 opts.minDur = str2double(fh.minDur.Value);
 opts.circularityThr = str2double(fh.circularityThr.Value);
-opts.spaMergeDist = 0; %str2double(fh.spaMergeDist.Value);
+if ~isfield(opts,'spaMergeDist')
+    opts.spaMergeDist = 0;
+end
 
 % channel 1
 ff = waitbar(0,'Active region detection ...');

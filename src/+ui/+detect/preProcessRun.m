@@ -4,12 +4,13 @@ opts = getappdata(f,'opts');
 preSetting = getappdata(f,'preSetting');
 disp('Preprocessing');
 fh = guidata(f);
+medianRadius = str2double(fh.medSmo.Value);
 ff = waitbar(0,'Preprocessing ...');
 
 % ----------------- registration, photobleach correction, remove salt and pepper noise ---------------
 if(isempty(preSetting) || ~isfield(opts,'alreadyProprecess') || ~opts.alreadyProprecess || ...
         ~strcmp(preSetting.registrateCorrect,fh.registrateCorrect.Value) || ~strcmp(preSetting.bleachCorrect,fh.bleachCorrect.Value) || ...
-        opts.medSmo~=str2double(fh.medSmo.Value))
+        ~isfield(preSetting,'medSmo') || ~isequaln(preSetting.medSmo,medianRadius))
     % 'if' is to judge whether this step is already done. Since this step
     % is time-consuming.
     opts = getappdata(f,'opts');
@@ -37,7 +38,7 @@ if(isempty(preSetting) || ~isfield(opts,'alreadyProprecess') || ~opts.alreadyPro
     opts.bleachCorrect = find(strcmp(fh.bleachCorrect.Value,fh.bleachCorrect.Items));
     preSetting.registrateCorrect = fh.registrateCorrect.Value;
     preSetting.bleachCorrect = fh.bleachCorrect.Value;
-    setappdata(f,'preSetting',preSetting);
+    preSetting.medSmo = medianRadius;
 
     % image registration
     waitbar(0, ff,'Image registration ...');
@@ -74,35 +75,14 @@ if(isempty(preSetting) || ~isfield(opts,'alreadyProprecess') || ~opts.alreadyPro
     setappdata(f,'scl',scl);
     
     % median filter to remove salt and pepper noise 
-    opts.medSmo = str2double(fh.medSmo.Value);
-    L = size(datOrg1,3);
-    if opts.medSmo>0
-        medSize = opts.medSmo*2+1;
-        for tt=1:size(datOrg1,4)
-            for l = 1:L
-                datOrg1(:,:,l,tt) = medfilt2(datOrg1(:,:,l,tt),[medSize,medSize]);
-            end
-        end
-        % rescale data to the range 0 and 1
-        a = opts.minValueDat1; b = opts.maxValueDat1;
-        c = min(datOrg1(:)); d = max(datOrg1(:));
-        datOrg1 = (datOrg1 - c)/(d-c);
-        % update the values
-        opts.minValueDat1 = a + (b-a)*c;
-        opts.maxValueDat1 = a + (b-a)*d;
-        if(~opts.singleChannel)
-            for tt=1:size(datOrg1,4)
-                for l = 1:L
-                    datOrg2(:,:,l,tt) = medfilt2(datOrg2(:,:,l,tt),[medSize,medSize]);
-                end
-            end
-            a = opts.minValueDat2; b = opts.maxValueDat2;
-            c = min(datOrg2(:)); d = max(datOrg2(:));
-            datOrg2 = (datOrg2 - c)/(d-c);
-            opts.minValueDat2 = a + (b-a)*c;
-            opts.maxValueDat2 = a + (b-a)*d;
-        end 
+    opts.medSmo = medianRadius;
+    [datOrg1,opts.minValueDat1,opts.maxValueDat1] = ...
+        pre.medianFilterMovie(datOrg1,opts.medSmo,opts.minValueDat1,opts.maxValueDat1);
+    if ~opts.singleChannel
+        [datOrg2,opts.minValueDat2,opts.maxValueDat2] = ...
+            pre.medianFilterMovie(datOrg2,opts.medSmo,opts.minValueDat2,opts.maxValueDat2);
     end
+    setappdata(f,'preSetting',preSetting);
     
     opts.alreadyProprecess = true;
     opts.sz = size(datOrg1);
