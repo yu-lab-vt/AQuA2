@@ -116,10 +116,6 @@ if bd.isKey('cell')
     end
 end
 
-% F0 bias calculation
-opts.movAvgWin = min(opts.movAvgWin,100);   % maximum of table, winSize is 100
-opts.cut = min(opts.cut,10000);             % maximum of table, cut is 10000
-
 % load setting
 opts.smoXY = str2double(fh.smoXY.Value);
 

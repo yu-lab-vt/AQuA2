@@ -8,7 +8,7 @@ function aqua_cmd_batch(batchConfigFile,parameterConfigFile)
 % Set pIn to a folder to recursively process every supported input file with
 % Preset1. Leave pIn empty to use cfg/batch.csv instead.
 % parameters_for_batch.csv defines reusable Preset1, Preset2, ... columns.
-% A CSV saved from the GUI (Value column) can be used as preset 1.
+% A GUI-compatible CSV (Value or Default column) can be used as preset 1.
 % In batch.csv, inputPath is required; outputPath is optional. Empty outputPath
 % writes results to an input-name subfolder alongside its input file.
 
@@ -207,7 +207,7 @@ for xxx = 1:nJobs
             % spatial segmentation
             [gloRiseLst1,gloDatR1,gloEvt1,~] = evt.se2evtTop(dF_glo1,gloSeLst1,gloSubEvtLst1,gloSeLabel1,gloMajorInfo1,gloOpts,[]);
         else
-            gloDatR1 = [];
+            gloDatR1 = repmat(uint8(255),size(datOrg1));
             gloEvt1 = gloSeLst1;
             gloRiseLst1 = [];
         end
@@ -234,7 +234,7 @@ for xxx = 1:nJobs
                 % spatial segmentation
                 [gloRiseLst2,gloDatR2,gloEvt2,~] = evt.se2evtTop(dF_glo2,gloSeLst2,gloSubEvtLst2,gloSeLabel2,gloMajorInfo2,gloOpts,[]);
             else
-                gloDatR2 = [];
+                gloDatR2 = repmat(uint8(255),size(datOrg2));
                 gloEvt2 = gloSeLst2;
                 gloRiseLst2 = [];
             end
@@ -592,7 +592,8 @@ end
 
 function tf = isAbsolutePath(pathValue)
 pathValue = string(pathValue);
-tf = startsWith(pathValue,"\\") || ~isempty(regexp(char(pathValue),'^[A-Za-z]:[\\/]','once'));
+tf = startsWith(pathValue,"/") || startsWith(pathValue,"\\") || ...
+    ~isempty(regexp(char(pathValue),'^[A-Za-z]:[\\/]','once'));
 end
 
 function bd0 = tiffMaskToRegions(regionPath,opts)

@@ -3,6 +3,7 @@ function [curves, dffCurves] = computeCFUCurves(cfuRegions, datVec, movAvgWin, c
 
     nCFU = numel(cfuRegions);
     nFrames = size(datVec, 2);
+    cut = min(cut,nFrames);
     curves = zeros(nCFU, nFrames);
     dffCurves = zeros(nCFU, nFrames);
     for cfuIndex = 1:nCFU

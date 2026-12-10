@@ -98,12 +98,22 @@ For 3D imaging data, we recommend to use MATLAB 2022b.
 
 ## MATLAB Without GUI
 ### Use aqua_cmd_batch.m file
-1. Set presets in `cfg/parameters_for_batch.csv` (`Preset1`, `Preset2`, ...). To use a CSV saved from the GUI, pass it as the parameter CSV and select preset 1.
+1. Set presets in `cfg/parameters_for_batch.csv` (`Preset1`, `Preset2`, ...). To use a GUI-compatible CSV with a `Value` or `Default` column, pass it as the parameter CSV and select preset 1.
 2. Choose one input mode in `aqua_cmd_batch.m`:
    - Set `pIn` to a folder to recursively process `.tif`, `.tiff`, `.avi` (2D+t), and `.mat` inputs with `Preset1`.
    - Leave `pIn` empty and add one row per input to `cfg/batch.csv` (`inputPath`, optional `outputPath`, `preset`, optional `cellMaskPath`, and optional `landmarkMaskPath`).
 3. Run `aqua_cmd_batch`. An empty `outputPath` saves results beside the input file.
    To use differently named CSV files, call `aqua_cmd_batch(batchCsvPath, parameterCsvPath)`; pass `[]` for either path to retain its default.
+
+Absolute `outputPath` values are used as supplied. Relative paths are resolved
+against the batch CSV's directory unless the directory already exists relative
+to the current working directory.
+
+GUI and batch processing preserve the supplied `movAvgWin` and `cut` settings.
+For a movie shorter than `cut`, baseline calculations use the movie length
+without changing the saved setting. The bias lookup table supports windows up
+to 1000 frames and segment lengths up to 10000 frames; unsupported lookups
+report an error rather than silently changing the settings.
 
 `CFU_cmd_batch.m` uses the CFU settings saved with each batch result when they are present. The preset's overlap threshold, minimum event count, and merge curve correlation apply to both channels.
 
